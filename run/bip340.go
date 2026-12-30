@@ -49,9 +49,9 @@ func liftX(x *big.Int) *Point {
 	ySq.Mod(ySq, p)
 
 	y := (&big.Int{}).Exp(ySq, (&big.Int{}).Div((&big.Int{}).Add(p, big.NewInt(1)), big.NewInt(4)), p)
-	if new(big.Int).Exp(y, big.NewInt(2), p).Cmp(ySq) != 0 {
+	if (&big.Int{}).Exp(y, big.NewInt(2), p).Cmp(ySq) != 0 {
 		return nil
-	} else if new(big.Int).And(y, big.NewInt(1)).Cmp(big.NewInt(0)) == 0 {
+	} else if (&big.Int{}).And(y, big.NewInt(1)).Cmp(big.NewInt(0)) == 0 {
 		return &Point{
 			x: x,
 			y: y,
@@ -130,7 +130,7 @@ func hasEvenY(p *Point) bool {
 
 func mul(p1 *Point, n1 *big.Int) (r *Point) {
 	for i := range uint(256) {
-		if new(big.Int).And(new(big.Int).Rsh(n1, i), big.NewInt(1)).Cmp(big.NewInt(1)) == 0 {
+		if (&big.Int{}).And((&big.Int{}).Rsh(n1, i), big.NewInt(1)).Cmp(big.NewInt(1)) == 0 {
 			r = add(r, p1)
 		}
 
