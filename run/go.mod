@@ -7,4 +7,4 @@ require (
 	golang.org/x/net v0.38.0
 )
 
-require golang.org/x/text v0.26.0 // indirect
+require golang.org/x/text v0.39.0 // indirect
